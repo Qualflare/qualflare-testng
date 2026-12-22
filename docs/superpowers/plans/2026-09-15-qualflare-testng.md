@@ -43,7 +43,7 @@ Every task's requirements implicitly include these. Values are copied verbatim f
 | `test/integration/fixture/**`, `test/integration/verify.py` | End-to-end gate |
 | `.github/workflows/ci.yml` | Compatibility matrix |
 
-**Source of the copied files:** `/Users/ibrahim/Astrais/frameworks/qualflare-junit5/src/main/java/com/qualflare/junit5/`
+**Source of the copied files:** `~/Astrais/frameworks/qualflare-junit5/src/main/java/com/qualflare/junit5/`
 
 ---
 
@@ -230,7 +230,7 @@ git commit -m "build: maven skeleton with the version stamped into the jar manif
 - [ ] **Step 1: Copy the eleven files and rewrite only the package line**
 
 ```bash
-SRC=/Users/ibrahim/Astrais/frameworks/qualflare-junit5/src/main/java/com/qualflare/junit5
+SRC=~/Astrais/frameworks/qualflare-junit5/src/main/java/com/qualflare/junit5
 DST=src/main/java/com/qualflare/testng
 mkdir -p "$DST"
 for f in Accumulator Attempt Attachments CaseMeta CaseRecord Config Json Keys Replay ReportWriter Run; do
@@ -241,7 +241,7 @@ done
 - [ ] **Step 2: Verify that the package line is the ONLY difference**
 
 ```bash
-SRC=/Users/ibrahim/Astrais/frameworks/qualflare-junit5/src/main/java/com/qualflare/junit5
+SRC=~/Astrais/frameworks/qualflare-junit5/src/main/java/com/qualflare/junit5
 DST=src/main/java/com/qualflare/testng
 for f in Accumulator Attempt Attachments CaseMeta CaseRecord Config Json Keys Replay ReportWriter Run; do
   echo "--- $f"
@@ -2068,7 +2068,7 @@ reporter is listening.
 - [ ] **Step 3: Copy the licence**
 
 ```bash
-cp /Users/ibrahim/Astrais/frameworks/qualflare-junit5/LICENSE LICENSE
+cp ~/Astrais/frameworks/qualflare-junit5/LICENSE LICENSE
 ```
 
 - [ ] **Step 4: Write the docs pages**
