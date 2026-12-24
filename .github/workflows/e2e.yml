@@ -68,7 +68,7 @@ jobs:
       - name: Install the published CLI
         run: npm install -g @qualflare/cli
 
-      - name: Record the project's run count before uploading
+      - name: Record the project's newest public launch before uploading
         id: runs_before
         run: echo "count=$(python3 e2e/assert-launch-landed.py qualflare-testng --print)" >> "$GITHUB_OUTPUT"
 
@@ -83,8 +83,9 @@ jobs:
         # `OK Test results collected successfully` is not evidence. @qualflare/cli once
         # printed exactly that for eleven consecutive runs while nothing reached the
         # server, which is why this guard exists across the whole reporter family. It
-        # fails OPEN when the count cannot be read, so a project that is not public yet
-        # produces a warning rather than a false red.
+        # fails OPEN when the public record cannot be read, so an outage produces a
+        # warning rather than a false red. It fails when no new launch shows up, and
+        # when Qualflare has no public project named qualflare-testng.
         run: python3 e2e/assert-launch-landed.py qualflare-testng --before "${{ steps.runs_before.outputs.count }}"
 
       - name: Keep the report when something went wrong
