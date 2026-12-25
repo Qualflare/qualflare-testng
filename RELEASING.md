@@ -85,6 +85,16 @@ That is why `autoPublish` is `false` and why the whole gate runs before anything
     git commit -am "chore: open 0.2.0-SNAPSHOT"
     ```
 
+## The component list
+
+The release workflow writes a list of the libraries that ship with the version. Nothing is published
+if that fails. Afterwards it puts the list (`*.cdx.json`) on the GitHub release, and creates that
+release from this version's part of `CHANGELOG.md` if there is none yet. So don't run
+`gh release create` by hand; change the notes with `gh release edit vX.Y.Z --notes-file <file>`.
+
+The GitHub release is public as soon as the workflow ends, but the bundle is not. Publish the bundle
+right away. If you drop it instead, delete the GitHub release too.
+
 ## What the repo already has
 
 Four secrets, all account-level and shared with the other JVM reporter — the same values
